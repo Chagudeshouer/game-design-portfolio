@@ -31,7 +31,7 @@ const projectDemoUrl = "https://pan.baidu.com/s/11tXk_kZPDcFYwvAITxxwkg?pwd=0721
 
 const projectCatalog = {
   "cat-dog": {
-    index: "02",
+    index: "03",
     title: "猫狗碰撞（团队项目）",
     genre: "3D 团队多人 · 大乱斗 · 动作",
     eyebrow: "3D MULTIPLAYER ARENA",
@@ -92,7 +92,7 @@ const projectCatalog = {
     designUrl: "",
   },
   "bullet-journey": {
-    index: "01",
+    index: "02",
     title: "弹幕拼途（AI辅助独立游戏）",
     genre: "2D 弹幕射击 · Roguelike · 卡牌构筑",
     eyebrow: "BULLET HELL ROGUELIKE",
@@ -153,7 +153,7 @@ const projectCatalog = {
     designUrl: "",
   },
   "eastern-snow": {
-    index: "03",
+    index: "04",
     title: "东方雪冥录（关卡白盒）",
     genre: "RPG · 动作冒险 · STG",
     eyebrow: "SNOWFIELD ACTION RPG",
@@ -207,7 +207,7 @@ const projectCatalog = {
     designUrl: "",
   },
   "wheat-story": {
-    index: "04",
+    index: "05",
     title: "麦田物语（毕业设计）",
     genre: "模拟经营 · 农场",
     eyebrow: "FARM SIMULATION / GRADUATION PROJECT",
@@ -275,7 +275,7 @@ const projectCatalog = {
     designUrl: "",
   },
   "angel-cat": {
-    index: "05",
+    index: "06",
     title: "天使喵（团队项目）",
     genre: "解谜 · 剧情 · 2D 横版",
     eyebrow: "NARRATIVE PUZZLE / TIME REWRITE",
@@ -344,7 +344,7 @@ const projectCatalog = {
     designUrl: "",
   },
   "melting-summer": {
-    index: "06",
+    index: "01",
     title: "溶解夏日（原创独立原型）",
     genre: "3D 动作生存 · 物理破坏 · 液态吞噬",
     eyebrow: "MELTING SUMMER / PHYSICS SURVIVAL",
