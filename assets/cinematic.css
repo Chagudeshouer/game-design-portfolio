@@ -5816,3 +5816,32 @@ body.has-pointer .cursor-light {
     margin-top: 68px;
   }
 }
+
+/* Keep the featured zigzag visible in tablet-width and in-app browser windows. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .project-showcase {
+    gap: 26px;
+  }
+
+  .project-showcase-card:nth-child(-n + 3) {
+    width: calc(100% - 72px);
+  }
+
+  .project-showcase-card:nth-child(1),
+  .project-showcase-card:nth-child(3) {
+    --card-tilt: -0.38deg;
+    justify-self: start;
+    transform: rotate(var(--card-tilt));
+  }
+
+  .project-showcase-card:nth-child(2) {
+    --card-tilt: 0.38deg;
+    justify-self: end;
+    transform: rotate(var(--card-tilt));
+  }
+
+  .project-showcase-card:nth-child(-n + 3):hover,
+  .project-showcase-card:nth-child(-n + 3):focus-within {
+    transform: rotate(0deg) translateY(-4px);
+  }
+}
