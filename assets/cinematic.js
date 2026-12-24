@@ -343,6 +343,30 @@ const projectCatalog = {
     demoUrl: projectDemoUrl,
     designUrl: "",
   },
+  "melting-summer": {
+    index: "06",
+    title: "溶解夏日（原创独立原型）",
+    genre: "3D 动作生存 · 物理破坏 · 液态吞噬",
+    eyebrow: "MELTING SUMMER / PHYSICS SURVIVAL",
+    type: "3D 第三人称 / 物理破坏 / 动作生存",
+    role: "主创 / 游戏策划 / 系统设计与原型整合",
+    tools: "Unity 6 · C# · URP · Builda SDK · AI Agent 协作",
+    summary:
+      "一款以明亮夏日海滨为舞台的第三人称物理破坏生存原型。玩家先用黏液武器侵染建筑与街具，再化身半透明史莱姆吞噬被侵染的物质；被吞掉的每一处结构都会真实改变建筑承重，最终在逐渐失控的连锁坍塌中裹挟汽车反击敌潮。",
+    responsibilities: [
+      "核心循环设计：将“人形射击侵染—史莱姆吸收—颗粒成长—进化—敌潮反击”串联为完整单局循环，让颗粒同时承担生命、弹药与成长资源三重作用。",
+      "物理破坏规则：围绕局部侵染、实体切割、承重失效和二次撞击建立可读的坍塌因果，让玩家能判断自己切断了哪处支撑，以及建筑为何朝特定方向倾倒。",
+      "成长与战斗系统：设计四阶段史莱姆进化、三把差异化武器、远距吸收、裹挟投掷与体内消化等能力，并加入三类敌潮和准备／休整节奏。",
+      "跨形态体验设计：保留人形越肩射击与史莱姆贴地流动的鲜明差异，同时统一镜头、输入、资源与物理反馈，使形态切换成为策略选择而不是简单换肤。",
+      "原型统筹与落地：使用 Unity 与 AI Agent 协作推进系统、场景、音频、性能和界面迭代，并完成横屏触屏、键鼠双路径、云端存档与 Builda WebGL 发布适配。",
+    ],
+    marketingImage: "",
+    marketingAlt: "溶解夏日宣发图",
+    media: [],
+    caseUrl: "",
+    demoUrl: "",
+    designUrl: "",
+  },
 };
 
 function playVideo(video) {
