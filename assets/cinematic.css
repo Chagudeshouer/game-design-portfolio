@@ -5086,7 +5086,8 @@ body.has-pointer .cursor-light {
   }
 
   .resume-page {
-    min-width: calc(100vw - 32px);
+    width: calc(100vw - 32px);
+    min-width: 0;
     flex: none;
     scroll-snap-align: center;
     transform: none !important;
@@ -5664,11 +5665,15 @@ body.has-pointer .cursor-light {
   box-shadow: 0 0 12px rgba(115, 242, 221, 0.78);
 }
 
+.project-showcase-card[data-project-card="melting-summer"] .project-preview-video {
+  object-fit: contain;
+}
+
 @media (min-width: 1101px) {
   .project-showcase-card[data-project-card="melting-summer"] {
-    --card-tilt: 0.32deg;
-    grid-column: 1 / 13;
-    grid-template-columns: minmax(480px, 1.08fr) minmax(0, 0.92fr);
+    --card-tilt: 0.38deg;
+    grid-column: 2 / 13;
+    grid-template-columns: minmax(0, 0.92fr) minmax(480px, 1.08fr);
     min-height: 600px;
     padding: 0;
     background:
@@ -5679,14 +5684,15 @@ body.has-pointer .cursor-light {
   }
 
   .project-showcase-card[data-project-card="melting-summer"] .project-preview {
-    order: initial;
+    order: 2;
     min-height: 600px;
-    border-right: 1px solid rgba(243, 232, 210, 0.14);
+    border-right: 0;
+    border-left: 1px solid rgba(243, 232, 210, 0.14);
     border-bottom: 0;
   }
 
   .project-showcase-card[data-project-card="melting-summer"] .project-card-copy {
-    order: initial;
+    order: 1;
     padding: clamp(28px, 3vw, 46px);
   }
 
@@ -5728,7 +5734,7 @@ body.has-pointer .cursor-light {
   }
 }
 
-/* Featured order: 01 Melting Summer, 02 Bullet Journey, 03 Cat-Dog; archive cards follow. */
+/* Featured order: 01 Bullet Journey, 02 Melting Summer, 03 Cat-Dog; archive cards follow. */
 @media (min-width: 1101px) {
   .project-showcase-card:nth-child(3) {
     --card-tilt: -0.38deg;
