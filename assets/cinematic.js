@@ -424,7 +424,7 @@ const projectCatalog = {
         alt: "溶解夏日巨型史莱姆在断桥边裹挟敌人并引发连锁破坏",
       },
     ],
-    caseUrl: "",
+    caseUrl: "work/melting-summer.html",
     demoUrl: "",
     designUrl: "",
   },
