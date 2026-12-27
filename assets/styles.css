@@ -873,7 +873,7 @@ button {
       rgba(13, 14, 16, 0.3) 100%
     ),
     linear-gradient(0deg, rgba(13, 14, 16, 0.9), transparent 48%),
-    url("../assets/images/bullet-journey/marketing-promo.png") center 24% / cover
+    var(--case-art, url("../assets/images/bullet-journey/marketing-promo.png")) center 24% / cover
       no-repeat,
     var(--ink);
 }
@@ -2766,7 +2766,7 @@ button {
       rgba(13, 14, 16, 0.28) 100%
     ),
     linear-gradient(0deg, rgba(13, 14, 16, 0.92), transparent 55%),
-    url("../assets/images/bullet-journey/marketing-promo.png") center 32% / cover
+    var(--case-art, url("../assets/images/bullet-journey/marketing-promo.png")) center 32% / cover
       no-repeat,
     var(--ink);
   color: var(--text-light);
@@ -3339,3 +3339,7 @@ button {
   }
 }
 
+
+.summer-hero { --case-art: url("../assets/images/melting-summer/promo-03.png"); }
+
+.summer-document { --case-art: url("../assets/images/melting-summer/promo-04.png"); }

@@ -1,3 +1,417 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>溶解夏日 · 游戏策划案 | 黄小龙</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#183341;font:16px/1.9 "Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#102936;color:white;position:sticky;top:0;z-index:3}header a:last-child{background:#74e5ce;color:#102936;padding:5px 18px;border-radius:30px;font-weight:bold}main{max-width:1190px;margin:32px auto;display:grid;grid-template-columns:244px minmax(0,1fr);gap:32px;padding:0 20px}nav{position:sticky;top:90px;align-self:start;max-height:82vh;overflow:auto}nav a{display:block;font-size:14px;padding:5px 10px;border-left:2px solid #cfdedd}nav a:hover,nav .active{color:#016961;background:#dcf3ee;border-color:#13857d}article{min-width:0}section,.hero{background:white;padding:clamp(18px,4vw,46px);margin-bottom:22px;border-radius:16px;scroll-margin-top:86px}h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px)}h3,strong,small{color:#08756e}h3{margin:24px 0 6px}p{margin:8px 0 16px}figure{margin:22px 0}img{width:100%;display:block;border-radius:12px}figcaption{font-size:13px;color:#536d74;margin-top:6px}table{width:100%;border-collapse:collapse;font-size:14px;min-width:510px}th{background:#173646;color:white}tr:nth-child(even){background:#ebf6f4}td,th{padding:10px;text-align:left;border-bottom:1px solid #d4e5e4}.grid{overflow:auto;margin:14px 0}.hero{background:#102936;color:white;padding:0;overflow:hidden}.hero div{padding:24px}h1{margin:0;font-size:26px}.hero small{color:#75e6d1;letter-spacing:2px}nav b{display:block;padding:10px}@media(max-width:840px){main{display:block;margin:12px auto;padding:0 10px}nav{display:flex;position:static;white-space:nowrap;margin-bottom:12px}nav b{display:none}header{font-size:13px}header a:last-child{padding:5px 10px}}</style>
-<header><a href="../index.html#experience">← 黄小龙 · 项目档案</a><a download href="../assets/docs/melting-summer-game-design-v1.0.docx">下载 Word 策划案 ↓</a></header><main><nav><b>章节目录</b><a href="#s0">项目结论与阅读说明</a><a href="#s2">设计框架与验证链路</a><a href="#s3">一、项目概述与设计目标</a><a href="#s4">二、核心玩法循环</a><a href="#s5">三、操作与实时战斗</a><a href="#s6">四、颗粒经济与进化</a><a href="#s7">四（续）、成长分支与升级定价</a><a href="#s8">五、武器侵染与结构破坏</a><a href="#s9">六、裹挟、消化与投掷</a><a href="#s10">七、敌方压力与单局结构</a><a href="#s11">八、界面与战斗信息</a><a href="#s12">九、Demo 范围与验证</a><a href="#s13">附录、迭代记录与后续方向</a><a href="#s14">版本记录</a></nav><article><div class="hero"><img alt="溶解夏日主菜单" src="../assets/images/melting-summer/promo-00.png"><div><small>MELTING SUMMER / V1.0</small><h1>《溶解夏日》游戏策划案</h1>黄小龙 · 第三人称动作生存 / 物理破坏 / 吞噬进化</div></div><section id="s0"><h2>项目结论与阅读说明</h2><strong>城里最值得吃掉的东西，可能是下一波最想留住的东西。</strong><p>在桥头发现一辆车，玩家有三种选择。把它当街边掩体，侵染后吞掉补足颗粒，或保留到敌潮开始，卷起来砸向枪手。这三种用途竞争同一件物品，城市里的位置和物件因此有了价值。</p><figure><img loading="lazy" src="../assets/images/melting-summer/promo-04.png" alt="街道实机画面。玩家切换形态后，原本用来通行的空间成为吸收与反击的场地。"><figcaption>街道实机画面。玩家切换形态后，原本用来通行的空间成为吸收与反击的场地。</figcaption></figure><h3>核心体验命题</h3><p>让玩家亲手制造一场看得懂原因、却越来越难以控制的灾难。第一层乐趣来自拆掉一根承重柱，第二层来自意识到自己刚刚改变了下一场战斗的地形。</p><h3>阅读路径</h3><p>看玩法请读第二、五、六章。看系统取舍请读第四、七章。第九章单列验证方法，附录保留尚未实施的方向。数值采用 Voyage 正式生存预设，调试预设与个人改值不混用。</p></section><section id="s2"><h2>设计框架与验证链路</h2><strong>先让玩家知道自己改变了什么，再给这次改变附上代价。</strong><h3>全项目设计准则</h3><div class="grid"><table><tr><th>体验目标</th><th>规则与反馈</th><th>需要观察的行为</th></tr><tr><td>读懂破坏</td><td>命中留下黏液，吸收后出现缺口</td><td>玩家会转向柱脚或相邻支撑吗</td></tr><tr><td>看见成长</td><td>体型增大，裹挟对象随之改变</td><td>能卷车后会主动寻找街道吗</td></tr><tr><td>权衡风险</td><td>生命、开火、进化共用颗粒</td><td>警报响起时会推迟升级吗</td></tr><tr><td>鼓励反击</td><td>残敌过多计失守，末段标记</td><td>玩家会从绕圈转为清场吗</td></tr></table></div><h3>系统设计链路</h3><p>射击标出可取走的材料 → 吸收切掉实体 → 支撑重新计算 → 建筑失稳 → 新的残块与通道出现。玩家可以继续进食，也可以带走一件残块准备反击。</p><h3>迭代依据</h3><p>早期试玩中，准备时间还没过半就接近点满。单纯扩大容量会同时牵动血量与升级价格。最终把建筑单元收益单独开放，允许先调采集速度，再看成长门槛是否合理。</p><h3>验证口径</h3><p>每轮只改变一项条件。用同一街口、同一栋楼和同一阶段做对照，分别记录获得的颗粒、首次明显失稳时间和进入敌潮时的余量。下文的演算用于推导规则，实测结果需要另行记录。</p></section><section id="s3"><h2>一、项目概述与设计目标</h2><strong>夏天的海滨镇也是一张可以被吃掉的地图。</strong><figure><img loading="lazy" src="../assets/images/melting-summer/promo-03.png" alt="街景与武器视角。街沿、车道和连续店面给玩家提供可识别的参照。"><figcaption>街景与武器视角。街沿、车道和连续店面给玩家提供可识别的参照。</figcaption></figure><h3>1.1 游戏基本信息</h3><p>单人第三人称动作生存原型。Unity 6 与 URP 制作，Windows 版与横屏 WebGL 版共用玩法。玩家本体是史莱姆，可恢复人形操作武器。单局以抵御更多波次为目标。</p><h3>1.2 空间设计</h3><p>上游水坝、河道、桥与下游海口构成方向线索。沿街店面便于连续侵染，路口有足够空间观察坍塌。桥面缩窄活动范围，进入前要考虑另一端有没有退路。山体住宅负责收住城镇边界。</p><h3>1.3 设计边界</h3><p>把有限的开发时间优先给普通沿街楼房、液体碰撞和敌潮。入水会转为史莱姆形态，深水区有计时限制。水下探索、完整水坝溃决和全城经济模拟均不作为当前通关要求。</p></section><section id="s4"><h2>二、核心玩法循环</h2><strong>准备期改变街道，战斗期检验这些改变。</strong><h3>2.1 单局循环</h3><div class="grid"><table><tr><th>环节</th><th>玩家当下的问题</th><th>可执行动作</th></tr><tr><td>初始准备 240 秒</td><td>第一笔颗粒从哪里来</td><td>沿墙扫射，贴近吸收</td></tr><tr><td>积累与进化</td><td>先保命还是解锁下一阶</td><td>比较升级后余量，决定花费</td></tr><tr><td>敌潮</td><td>场上什么能最快消除威胁</td><td>用枪、投掷、吸收或引爆</td></tr><tr><td>结算</td><td>撤退是否留下太多敌人</td><td>检查残敌与累计失守</td></tr><tr><td>休整 180 秒</td><td>原街区还值得留下吗</td><td>回收散落物，移往下一排建筑</td></tr></table></div><h3>2.2 一段可复现的开局</h3><p>从 600 颗出发，找临街建筑的底层柱。只打出一片明显覆盖区，换形贴近吸收。观察柱脚缺口，再对相邻承重处重复。若整楼仍站立，尝试改变切除位置，比较只吃外墙的结果。</p><h3>2.3 战斗内的小循环</h3><p>人形态在街口压制远程敌人。遇到手雷落点预警时，退开是稳妥选择，也能变身卷起手雷，赶在引信耗尽前投回去。完成反击后，判断是否值得靠近火力线回收受击散落的液滴。</p><h3>2.4 两种节奏如何衔接</h3><p>准备阶段可以慢慢选柱子。敌潮开始后，同一个动作会让玩家在原地多停留几秒。最终压力来自场上的威胁和时间，采集动作本身不需要另加一套战斗规则。</p></section><section id="s5"><h2>三、操作与实时战斗</h2><strong>左键能做什么，由形态和投掷视角共同决定。</strong><h3>3.1 输入映射</h3><div class="grid"><table><tr><th>动作</th><th>电脑键鼠</th><th>横屏触控</th></tr><tr><td>移动与冲刺</td><td>WASD、左 Shift</td><td>浮动摇杆，推到外圈冲刺</td></tr><tr><td>观察与跳跃</td><td>移动鼠标、空格</td><td>拖动右侧空白区、点跳跃</td></tr><tr><td>切换形态</td><td>Tab</td><td>变史莱姆／恢复人形</td></tr><tr><td>人形攻击</td><td>左键射击，右键瞄准</td><td>开火可拖瞄，副键瞄准</td></tr><tr><td>武器选择</td><td>主键盘 1、2、3</td><td>点按已解锁的武器槽</td></tr><tr><td>吸收和裹挟</td><td>左键吸收，按住右键裹挟</td><td>按住吸收或裹挟</td></tr><tr><td>主动投掷</td><td>E 切视角，滚轮选物，左键投出</td><td>投掷视角、上一件／下一件、投出</td></tr><tr><td>系统操作</td><td>F 进化，Esc 暂停，~ 提示</td><td>进化、暂停、提示开关</td></tr></table></div><h3>3.2 避免误投</h3><p>早期将瞄准投掷绑在左键，裹挟后很难继续吸收。加入独立视角开关后，体内有物体也能先吸收。投空后保留视角，避免连续点击突然变成远吸。解除裹挟会退出投掷状态。</p><h3>3.3 受击与回收</h3><p>子弹造成局部飞溅，近距离爆炸会迫使人形态转回史莱姆并向外摊开。散落露珠合计可回收实际损失的 30%。若实际损失 1,000 颗，全部捡回可恢复 300 颗，剩余损失仍需从城镇补足。</p></section><section id="s6"><h2>四、颗粒经济与进化</h2><strong>同一笔颗粒决定现在能挨几枪，也决定下一分钟能做什么。</strong><h3>4.1 容量与支付</h3><div class="grid"><table><tr><th>当前形态</th><th>标准／溢出上限</th><th>满值宽度</th><th>进化门槛</th><th>扣除</th><th>最低余量</th></tr><tr><td>初生体</td><td>1,000／1,200</td><td>1.5 米</td><td>1,000</td><td>700</td><td>300</td></tr><tr><td>聚合体</td><td>2,400／2,880</td><td>2.0 米</td><td>2,640</td><td>1,920</td><td>720</td></tr><tr><td>巨噬体</td><td>4,100／4,920</td><td>2.4 米</td><td>4,715</td><td>3,690</td><td>1,025</td></tr><tr><td>完全体</td><td>8,000／9,600</td><td>3.0 米</td><td>已满阶</td><td>—</td><td>—</td></tr></table></div><p>界面以当前阶段标准容量为 100%，最多收集到 120%。进化费分别取原阶段标准容量的 70%、80%、90%。表中余量按刚达到门槛立即进化计算。</p><h3>4.2 为什么满了也可以等一等</h3><p>巨噬体持有 4,715 颗时已能裹挟汽车。此时进化，存量降到 1,025 颗，约占新容量的 12.8%。虽然阶段更高，要重新攒到 4,100 颗才能再卷车。如果敌潮即将到来，保留汽车反击可能更有价值。</p><h3>4.3 来源与保底</h3><p>每个有效建筑单元基础收益为 0.03 颗，小数累计。吸收转化率每级增加 0.002，1 万单元在零级与四级分别给 300 和 380 颗。界面显示值放大十倍，结算用原系数。开火需保留 100 颗，普通技能支付另按当前标准容量的 10% 检查。</p><h3>4.4 防止卡死</h3><p>当颗粒接近开火底线，玩家仍能寻找之前留下的侵染面。应急恢复给资源耗尽时的玩家一次重新开始侵染的机会，避免因为没有弹药而永久失去采集手段。</p></section><section id="s7"><h2>四（续）、成长分支与升级定价</h2><strong>同样的 200 颗，买步枪二级，还是先让每栋房子更值钱？</strong><h3>4.5 常规能力</h3><p>五项能力从零级开始，最高等级受进化阶段限制。每次购买只提升一级。表中为本次支付额，跨阶段补点仍按目标等级原价计算。</p><div class="grid"><table><tr><th>能力</th><th>一级</th><th>二级</th><th>三级</th><th>四级</th><th>改变的选择</th></tr><tr><td>远距吸收</td><td>150</td><td>360</td><td>615</td><td>1,200</td><td>远处取材</td></tr><tr><td>吸收转化率</td><td>200</td><td>480</td><td>820</td><td>1,600</td><td>单位收益</td></tr><tr><td>裹挟强化</td><td>50</td><td>120</td><td>205</td><td>400</td><td>扩大携带</td></tr><tr><td>体内消化</td><td>100</td><td>240</td><td>410</td><td>800</td><td>边走边吃</td></tr><tr><td>液体机动</td><td>100</td><td>240</td><td>410</td><td>800</td><td>移动跳跃</td></tr></table></div><h3>4.6 两笔开局投资</h3><p>优先远吸，初始 8 米变为 10 米，后续依次为 16、20、25 米，能减少跑回危险街口的次数。优先转化率，一级每单元多收 0.002 颗。只按建筑采集计算，收回 200 颗投入要再吃掉 10 万单元。剩余采集时间越短，越需要考虑这笔投资还能否回本。</p><h3>4.7 武器升级</h3><div class="grid"><table><tr><th>武器</th><th>获得方式</th><th>二级与三级费用</th></tr><tr><td>步枪</td><td>开局自带</td><td>200 ／ 480</td></tr><tr><td>炮筒</td><td>聚合体起，600 颗</td><td>1,025 ／ 2,000</td></tr><tr><td>喷射器</td><td>巨噬体起，1,025 颗</td><td>2,400 ／ 2,400</td></tr></table></div><p>武器用整级升级，统一调整射速、消耗、覆盖范围与对敌侵染值。场景侵染强度与对敌侵染值单独配置，以免扩大建筑覆盖时同步压低战斗难度。</p></section><section id="s8"><h2>五、武器侵染与结构破坏</h2><strong>射击决定哪一块可以被吃掉，吸收决定哪一块真的消失。</strong><figure><img loading="lazy" src="../assets/images/melting-summer/promo-01.png" alt="底层柱面命中后的局部堆积。覆盖区域给下一步吸收提供明确目标。"><figcaption>底层柱面命中后的局部堆积。覆盖区域给下一步吸收提供明确目标。</figcaption></figure><h3>5.1 武器分工与解锁</h3><div class="grid"><table><tr><th>武器</th><th>进化一／二／三／四的等级上限</th><th>适合的任务</th></tr><tr><td>步枪</td><td>2 ／ 3 ／ 3 ／ 3</td><td>开局自带一级，精确切柱、补射</td></tr><tr><td>炮筒</td><td>锁 ／ 1 ／ 2 ／ 3</td><td>覆盖大片墙面，处理密集目标</td></tr><tr><td>喷射器</td><td>锁 ／ 锁 ／ 1 ／ 3</td><td>移动中持续覆盖近处立面</td></tr></table></div><h3>5.2 失稳过程</h3><p>武器为场景提供侵染，不直接扣建筑生命。吸收移除局部单元后，结构重新检查连接和剩余承重。支撑不足时，部分构件先脱落，较大楼块随之下坠。落体还可能压断支撑并造成二次破坏。</p><h3>5.3 设计取舍</h3><p>第一枪就塌会让选点失去意义，切掉多根柱仍纹丝不动又会削弱反馈。调试时分别看初始失稳和失稳后的传播，先让第一处断裂有据可循，再放大后续撞击的影响。</p></section><section id="s9"><h2>六、裹挟、消化与投掷</h2><strong>一辆车能当投射物，一枚手雷却不会等玩家瞄准。</strong><h3>6.1 进入裹挟</h3><p>按住裹挟，在身体范围内接触吸收已侵染材料，同时卷入符合体积与槽位限制的物体。连着地基的构件要先脱离。普通汽车要求至少巨噬体且持有 4,100 颗，完全体沿用同一个绝对门槛。</p><figure><img loading="lazy" src="../assets/images/melting-summer/promo-06.png" alt="桥边裹挟实机。旋转方向提示自然释放时物体的去向。"><figcaption>桥边裹挟实机。旋转方向提示自然释放时物体的去向。</figcaption></figure><h3>6.2 三种处理方式</h3><div class="grid"><table><tr><th>决定</th><th>触发条件</th><th>后果</th></tr><tr><td>松手甩出</td><td>解除裹挟</td><td>沿旋转切线离开，无主动投掷的强制破碎</td></tr><tr><td>主动投出</td><td>进入投掷视角，选择一件发射</td><td>普通物件撞击后碎裂，攻击附近敌人</td></tr><tr><td>体内消化</td><td>解锁消化并持续携带可消化物</td><td>逐步侵染并回收，占用携带时间与槽位</td></tr></table></div><h3>6.3 有时限的例外</h3><p>手雷在体内继续倒计时。自爆敌人被甩出后仍会引爆并波及同伴。优先处理剩余时间短的危险物，玩家也可手动切换。普通行人与敌人使用不同规则，行人不能被侵染。</p></section><section id="s10"><h2>七、敌方压力与单局结构</h2><strong>从一条射线、一片落点到一个正在冲过来的倒计时。</strong><h3>7.1 三类威胁</h3><div class="grid"><table><tr><th>敌人</th><th>玩家收到的信号</th><th>可选反击</th></tr><tr><td>千早爱音</td><td>持枪接近，进入射程后连射</td><td>利用建筑遮挡，抓射击间隙侵染</td></tr><tr><td>大肥鱼</td><td>手雷预警线与落点出现</td><td>换位避开，或裹挟后投回</td></tr><tr><td>臭企鹅</td><td>远处投石，近处咆哮、变红、冲刺</td><td>拉开距离，或甩向敌群</td></tr></table></div><h3>7.2 波次预算</h3><div class="grid"><table><tr><th>波次</th><th>枪手</th><th>投弹手</th><th>自爆兵</th><th>合计</th><th>时长</th><th>常规在场上限</th></tr><tr><td>01</td><td>8</td><td>0</td><td>0</td><td>8</td><td>120 秒</td><td>6</td></tr><tr><td>02</td><td>15</td><td>5</td><td>0</td><td>20</td><td>150 秒</td><td>9</td></tr><tr><td>03</td><td>20</td><td>7</td><td>3</td><td>30</td><td>180 秒</td><td>12</td></tr><tr><td>04</td><td>25</td><td>9</td><td>7</td><td>41</td><td>180 秒</td><td>15</td></tr><tr><td>05</td><td>30</td><td>12</td><td>10</td><td>52</td><td>240 秒</td><td>18</td></tr></table></div><p>第五波后总量固定为 52，按后续配置分配兵种。最后 60 秒允许突破常规在场限制，目标在剩余 40 秒前完成投放。找不到合法路面时会重试。新的风险是末段同时在场人数可能突然上升。</p><h3>7.3 结算与防逃避</h3><p>最后 45 秒标记威胁。投放完且剩余威胁不超过 3 个时也提前标记。全部投完且威胁清零可提前获胜。时间耗尽时剩余威胁达到 3 个记一次失守，累计两次结束本局。深水停留达到 6 秒暂停战斗计时，防止靠潜水耗完时间。</p></section><section id="s11"><h2>八、界面与战斗信息</h2><strong>玩家需要随时知道还能花多少、下一波何时到、眼前的动作会发生什么。</strong><figure><img loading="lazy" src="../assets/images/melting-summer/promo-00.png" alt="实景主菜单。人物留在出生位置，街道保持运转，开始游戏时镜头平滑回到越肩视角。"><figcaption>实景主菜单。人物留在出生位置，街道保持运转，开始游戏时镜头平滑回到越肩视角。</figcaption></figure><h3>8.1 信息层级</h3><p>左上角保留形态、颗粒绝对值、比例和武器。青色表示正常储量，蓝色表示超额部分。右上角显示倒计时、在场威胁与待生成数量之和，以及累计失守。底部只放当前形态可用的操作和一句行动建议。</p><h3>8.2 让材质承担提示</h3><p>敌人身上的覆盖范围随侵染增加。完全侵染后使用半透明的液体外观并停止常规行动，此时可吸收或补射。取消头顶血条，把视觉注意力留给敌人的攻击前摇和手雷落点。</p><h3>8.3 触屏布局</h3><p>摇杆默认靠左下，主键按住后拖动仍可转向。编辑时单指移动，第二指捏合缩放至 0.6～1.6 倍。按钮与触发区一起变动，顶部预留平台浮窗空间。缩放与移动需在真实设备上复验。</p></section><section id="s12"><h2>九、Demo 范围与验证</h2><strong>原型已经能走完一局。下一步要判断玩家为什么愿意再开一局。</strong><h3>9.1 交付边界</h3><p>Windows 独立版与 Builda 横屏 WebGL 草稿共用海滨镇场景。当前验证对象是采集、进化和敌潮之间的衔接。草稿采用本地存档回退，正式云档链路尚待发布验证。</p><h3>9.2 可重复的验收场景</h3><div class="grid"><table><tr><th>场景</th><th>执行步骤</th><th>通过标准</th></tr><tr><td>建筑因果</td><td>同一栋楼分别只射击、再吸收</td><td>只有后者切出缺口，能追溯失稳起点</td></tr><tr><td>汽车门槛</td><td>巨噬体持有 4,099 和 4,100 颗各试一次</td><td>同一可卷车辆在门槛处切换资格</td></tr><tr><td>模式冲突</td><td>卷入物体，吸收，切投掷并投空</td><td>吸收不误投，投空仍在投掷视角</td></tr><tr><td>失守边界</td><td>停止投放后，分别留 2 或 3 个威胁至结束</td><td>前者不失守，后者累计一次</td></tr><tr><td>触屏编辑</td><td>移动摇杆，双指缩放，保存再进入</td><td>位置与大小保留，触发区跟随</td></tr><tr><td>性能峰值</td><td>第五波补兵时引发沿街坍塌</td><td>记录长帧、峰值内存和可操作性</td></tr></table></div><h3>9.3 还没有答案的问题</h3><p>强力武器让获取速度变快后，吞噬是否还需要选点？记录三局无作弊游玩的首次进化时间、首次卷车时间与第五波前剩余升级项。若多数玩家早早点满，先对照同一路线的建筑净收益，避免同时改动容量与价格。</p></section><section id="s13"><h2>附录、迭代记录与后续方向</h2><strong>把值得留下的设计分歧写下来，方便下一轮做取舍。</strong><h3>A.1 试玩怎样改变规则</h3><div class="grid"><table><tr><th>试玩现象</th><th>调整</th><th>仍需观察</th></tr><tr><td>裹挟后想吃墙，左键却用于投掷</td><td>E 独立切换视角，主键随状态变化</td><td>手机两指能否顺畅切换</td></tr><tr><td>躲到水底也能熬过敌潮</td><td>深水暂停计时，残敌过多记失守</td><td>新玩家是否理解停表原因</td></tr><tr><td>受伤掉落物像硬球，落地像三叉星</td><td>改为低矮露珠，散落收益按损失结算</td><td>反光路面上能否迅速识别</td></tr><tr><td>最后一批敌人刚出现就要结算</td><td>限制后期总量，提前补兵</td><td>补兵高峰是否造成卡顿</td></tr></table></div><h3>A.2 已知风险</h3><p>携带大件时恢复人形可能被向上弹飞。当前在高度达到 200 米时返还地面并清零速度，仍需排查释放物与角色碰撞重叠。普通城区的破坏反馈优先，山坡住宅与大规模连锁坍塌尚需更多测试。</p><h3>A.3 设计储备</h3><p>分身、原地高速旋转和成就系统尚未纳入原型。分身若能代替玩家采集，可能削弱亲自选择支撑点的价值。建议先测试一个只能短暂吸引火力的分身，观察是否创造抢回露珠的机会，再决定是否扩大功能。</p></section><section id="s14"><h2>版本记录</h2><strong>《溶解夏日》游戏策划案 · V1.0</strong><figure><img loading="lazy" src="../assets/images/melting-summer/editor-01.png" alt="Unity 编辑器中的海滨镇。场景生成、角色与战斗配置在同一项目中迭代。"><figcaption>Unity 编辑器中的海滨镇。场景生成、角色与战斗配置在同一项目中迭代。</figcaption></figure><h3>制作分工</h3><p>黄小龙负责玩法构思、规则取舍、素材与动作选择、参数配置、实机试玩和反馈验收。开发期间使用 Codex、DeepSeek 等 AI 工具协助程序实现、场景生成、平台接入和文档整理。</p><h3>版本沿革</h3><div class="grid"><table><tr><th>阶段</th><th>记录</th></tr><tr><td>原型搭建</td><td>验证双形态、液体运动、侵染吸收与结构失稳</td></tr><tr><td>玩法整合</td><td>加入进化、武器等级、裹挟投掷、敌潮及实景主菜单</td></tr><tr><td>双端适配</td><td>加入触屏布局、性能设置、平台音频和存档回退</td></tr><tr><td>本稿基线</td><td>2026.12.27 · 修正摇杆区域，增加双指缩放与平台安全区拦截</td></tr></table></div></section></article></main><script>const links=[...document.querySelectorAll('nav a')];function mark(){let k=0;links.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<160)k=i});links.forEach((a,i)=>a.classList.toggle('active',k===i))}addEventListener('scroll',mark,{passive:true});mark()</script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta
+      name="description"
+      content="《溶解夏日》项目案例：第三人称射击、物理破坏与吞噬进化的系统设计。"
+    />
+    <meta name="theme-color" content="#0d0e10" />
+    <title>溶解夏日｜黄小龙游戏策划作品集</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/styles.css?v=summer-02" />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="主导航">
+        <a class="brand" href="../index.html" aria-label="返回作品集首页">
+          <span class="brand-mark">XL</span>
+          <span>黄小龙<br />GAME DESIGN</span>
+        </a>
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="打开导航"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="../index.html#profile">关于</a>
+          <a href="../index.html#experience">项目档案</a>
+          <a href="../index.html#advantages">个人优势</a>
+          <a
+            class="nav-cta"
+            href="https://space.bilibili.com/384782439"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            B站主页
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero case-hero-bullet summer-hero">
+        <div class="case-hero-inner container">
+          <a class="back-link" href="../index.html#experience">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            返回项目列表
+          </a>
+          <div class="case-kicker">Project 02 / Solo Prototype</div>
+          <h1 class="case-title">溶解夏日</h1>
+          <p class="case-deck">在海滨小镇，玩家能吃掉支撑高楼的柱子，也能把路边的汽车卷起来砸向敌群。我负责核心玩法、数值与原型迭代，借助 AI 工具完成 Unity 开发与双端适配。</p>
+          <div class="case-meta">
+            <div class="case-meta-item">
+              <small>Role</small>
+              <strong>独立开发 / 系统设计</strong>
+            </div>
+            <div class="case-meta-item">
+              <small>Type</small>
+              <strong>3D 动作 · 生存</strong>
+            </div>
+            <div class="case-meta-item">
+              <small>Tools</small>
+              <strong>Unity / C# / Codex</strong>
+            </div>
+            <div class="case-meta-item">
+              <small>Scope</small>
+              <strong>系统 / 物理 / 原型</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-layout container">
+        <aside class="case-toc" aria-label="溶解夏日页面栏目导航">
+          <div class="case-toc-heading">
+            <span>案例目录</span>
+            <strong>快速跳转</strong>
+          </div>
+          <nav class="case-toc-links">
+            <div class="case-toc-group">
+              <span class="case-toc-group-label">项目内容</span>
+              <a class="is-active" href="#project-reel" data-case-nav="project-reel">
+                <span>实机演示</span><small>01</small>
+              </a>
+              <a href="#ai-assets" data-case-nav="ai-assets">
+                <span>场景与调试预览</span><small>02</small>
+              </a>
+            </div>
+            <div class="case-toc-group">
+              <span class="case-toc-group-label">策划案</span>
+              <a href="#planning" data-case-nav="planning">
+                <span>新版策划案</span><small>03</small>
+              </a>
+              <a href="#planning-overview" data-case-nav="planning-overview">
+                <span>策划案绪论</span><small>04</small>
+              </a>
+              <a href="#planning-framework" data-case-nav="planning-framework">
+                <span>设计验证框架</span><small>05</small>
+              </a>
+              <a href="#planning-concept" data-case-nav="planning-concept">
+                <span>01 项目概述</span><small>06</small>
+              </a>
+              <a href="#planning-loop" data-case-nav="planning-loop">
+                <span>02 核心循环</span><small>07</small>
+              </a>
+              <a href="#planning-combat" data-case-nav="planning-combat">
+                <span>03 操作与战斗</span><small>08</small>
+              </a>
+              <a href="#planning-resources" data-case-nav="planning-resources">
+                <span>04 颗粒与进化</span><small>09</small>
+              </a>
+              <a href="#planning-cards" data-case-nav="planning-cards">
+                <span>05 侵染与破坏</span><small>10</small>
+              </a>
+              <a href="#planning-crafting" data-case-nav="planning-crafting">
+                <span>06 裹挟与投掷</span><small>11</small>
+              </a>
+              <a href="#planning-progression" data-case-nav="planning-progression">
+                <span>07 压力与单局</span><small>12</small>
+              </a>
+              <a href="#planning-ui" data-case-nav="planning-ui">
+                <span>08 UI 与信息</span><small>13</small>
+              </a>
+              <a href="#planning-demo" data-case-nav="planning-demo">
+                <span>09 Demo 验证</span><small>14</small>
+              </a>
+              <a href="#planning-appendix" data-case-nav="planning-appendix">
+                <span>附录与迭代</span><small>15</small>
+              </a>
+              <a href="#planning-version" data-case-nav="planning-version">
+                <span>版本记录</span><small>16</small>
+              </a>
+            </div>
+            <div class="case-toc-group">
+              <span class="case-toc-group-label">回顾</span>
+              <a href="#reflection" data-case-nav="reflection">
+                <span>项目总结</span><small>17</small>
+              </a>
+            </div>
+          </nav>
+        </aside>
+
+        <div class="case-reading">
+          <section class="case-block project-reel" id="project-reel" data-case-section>
+            <div class="case-block-heading">
+              <div>
+                <span class="case-block-index">01 / Project Reel</span>
+                <h2>完整实机演示</h2>
+              </div>
+              <p>从射击侵染、吸收成长到裹挟反击，观察街道如何随玩家的行动改变。</p>
+            </div>
+            <div class="project-video-frame">
+              <video
+                autoplay
+                controls
+                muted
+                playsinline
+                preload="auto"
+                data-autoplay-project-video
+                poster="../assets/images/melting-summer/promo-01.png"
+                aria-label="溶解夏日完整实机演示"
+              >
+                <source src="../assets/video/projects/melting-summer-demo-20261224.mp4" type="video/mp4" />
+                当前浏览器无法播放项目视频。
+              </video>
+            </div>
+          </section>
+
+          <section class="case-block ai-assets" id="ai-assets" data-case-section>
+            <div class="case-block-heading">
+              <div>
+                <span class="case-block-index">02 / Unity Editor</span>
+                <h2>场景与调试预览</h2>
+              </div>
+              <p>Unity 编辑器中的场景搭建与射击侵染调试，点击图片可查看原图。</p>
+            </div>
+            <figure class="ai-preview-card">
+              <a
+                href="../assets/images/melting-summer/editor-02.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="查看 场景与调试预览原图"
+              >
+                <img
+                  src="../assets/images/melting-summer/editor-02.png"
+                  alt="场景与调试预览"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <span>UNITY EDITOR</span>
+                <small>点击图片可查看原尺寸预览</small>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="planning-shell" id="planning" data-case-section>
+            <header class="planning-document-head summer-document">
+              <span class="planning-document-kicker">GAME DESIGN DOCUMENT / V1.0</span>
+              <h2>溶解夏日<br />游戏策划案</h2>
+              <p>
+                从一根承重柱的倒塌，到一次进化的代价，记录物理交互、颗粒经济与敌潮压力如何共同影响玩家的选择。
+              </p>
+              <div class="planning-document-meta">
+                <span>双形态战斗</span>
+                <span>物理破坏</span>
+                <span>吞噬进化</span>
+                <span>Unity / C#</span>
+              </div>
+              <a
+                class="planning-download"
+                href="../assets/docs/melting-summer-game-design-v1.0.docx"
+                download
+              >
+                下载 DOCX 原稿
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2V11M4.5 7.5L8 11L11.5 7.5M3 14H13" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </a>
+            </header>
+
+            <div class="planning-content">
+              <!-- PLANNING_CONTENT_START -->
+<section class="planning-section" id="planning-overview" data-planning-section="策划案绪论"><div class="planning-section-head"><span>策划案绪论</span></div><h2 class="planning-heading planning-heading-1">项目结论与阅读说明</h2>
+<p class="planning-lead">城里最值得吃掉的东西，可能是下一波最想留住的东西。</p>
+<p class="planning-copy">在桥头发现一辆车，玩家有三种选择。把它当街边掩体，侵染后吞掉补足颗粒，或保留到敌潮开始，卷起来砸向枪手。这三种用途竞争同一件物品，城市里的位置和物件因此有了价值。</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/promo-04.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/promo-04.png" alt="图 01  街道实机画面。玩家切换形态后，原本用来通行的空间成为吸收与反击的场地。" loading="lazy" decoding="async"></a><figcaption>图 01  街道实机画面。玩家切换形态后，原本用来通行的空间成为吸收与反击的场地。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">核心体验命题</h3>
+<p class="planning-copy">让玩家亲手制造一场看得懂原因、却越来越难以控制的灾难。第一层乐趣来自拆掉一根承重柱，第二层来自意识到自己刚刚改变了下一场战斗的地形。</p>
+<h3 class="planning-heading planning-heading-2">阅读路径</h3>
+<p class="planning-copy">看玩法请读第二、五、六章。看系统取舍请读第四、七章。第九章单列验证方法，附录保留尚未实施的方向。数值采用 Voyage 正式生存预设，调试预设与个人改值不混用。</p>
+</section>
+<section class="planning-section" id="planning-framework" data-planning-section="设计验证框架"><div class="planning-section-head"><span>设计验证框架</span></div><h2 class="planning-heading planning-heading-1">设计框架与验证链路</h2>
+<p class="planning-lead">先让玩家知道自己改变了什么，再给这次改变附上代价。</p>
+<h3 class="planning-heading planning-heading-2">全项目设计准则</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>体验目标</strong></th><th><strong>规则与反馈</strong></th><th><strong>需要观察的行为</strong></th></tr><tr><td>读懂破坏</td><td>命中留下黏液，吸收后出现缺口</td><td>玩家会转向柱脚或相邻支撑吗</td></tr><tr><td>看见成长</td><td>体型增大，裹挟对象随之改变</td><td>能卷车后会主动寻找街道吗</td></tr><tr><td>权衡风险</td><td>生命、开火、进化共用颗粒</td><td>警报响起时会推迟升级吗</td></tr><tr><td>鼓励反击</td><td>残敌过多计失守，末段标记</td><td>玩家会从绕圈转为清场吗</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">系统设计链路</h3>
+<p class="planning-copy">射击标出可取走的材料 → 吸收切掉实体 → 支撑重新计算 → 建筑失稳 → 新的残块与通道出现。玩家可以继续进食，也可以带走一件残块准备反击。</p>
+<h3 class="planning-heading planning-heading-2">迭代依据</h3>
+<p class="planning-copy">早期试玩中，准备时间还没过半就接近点满。单纯扩大容量会同时牵动血量与升级价格。最终把建筑单元收益单独开放，允许先调采集速度，再看成长门槛是否合理。</p>
+<h3 class="planning-heading planning-heading-2">验证口径</h3>
+<p class="planning-copy">每轮只改变一项条件。用同一街口、同一栋楼和同一阶段做对照，分别记录获得的颗粒、首次明显失稳时间和进入敌潮时的余量。下文的演算用于推导规则，实测结果需要另行记录。</p>
+</section>
+<section class="planning-section" id="planning-concept" data-planning-section="01 项目概述"><div class="planning-section-head"><span>01 项目概述</span></div><h2 class="planning-heading planning-heading-1">一、项目概述与设计目标</h2>
+<p class="planning-lead">夏天的海滨镇也是一张可以被吃掉的地图。</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/promo-03.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/promo-03.png" alt="图 02  街景与武器视角。街沿、车道和连续店面给玩家提供可识别的参照。" loading="lazy" decoding="async"></a><figcaption>图 02  街景与武器视角。街沿、车道和连续店面给玩家提供可识别的参照。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">1.1 游戏基本信息</h3>
+<p class="planning-copy">单人第三人称动作生存原型。Unity 6 与 URP 制作，Windows 版与横屏 WebGL 版共用玩法。玩家本体是史莱姆，可恢复人形操作武器。单局以抵御更多波次为目标。</p>
+<h3 class="planning-heading planning-heading-2">1.2 空间设计</h3>
+<p class="planning-copy">上游水坝、河道、桥与下游海口构成方向线索。沿街店面便于连续侵染，路口有足够空间观察坍塌。桥面缩窄活动范围，进入前要考虑另一端有没有退路。山体住宅负责收住城镇边界。</p>
+<h3 class="planning-heading planning-heading-2">1.3 设计边界</h3>
+<p class="planning-copy">把有限的开发时间优先给普通沿街楼房、液体碰撞和敌潮。入水会转为史莱姆形态，深水区有计时限制。水下探索、完整水坝溃决和全城经济模拟均不作为当前通关要求。</p>
+</section>
+<section class="planning-section" id="planning-loop" data-planning-section="02 核心循环"><div class="planning-section-head"><span>02 核心循环</span></div><h2 class="planning-heading planning-heading-1">二、核心玩法循环</h2>
+<p class="planning-lead">准备期改变街道，战斗期检验这些改变。</p>
+<h3 class="planning-heading planning-heading-2">2.1 单局循环</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>环节</strong></th><th><strong>玩家当下的问题</strong></th><th><strong>可执行动作</strong></th></tr><tr><td>初始准备 240 秒</td><td>第一笔颗粒从哪里来</td><td>沿墙扫射，贴近吸收</td></tr><tr><td>积累与进化</td><td>先保命还是解锁下一阶</td><td>比较升级后余量，决定花费</td></tr><tr><td>敌潮</td><td>场上什么能最快消除威胁</td><td>用枪、投掷、吸收或引爆</td></tr><tr><td>结算</td><td>撤退是否留下太多敌人</td><td>检查残敌与累计失守</td></tr><tr><td>休整 180 秒</td><td>原街区还值得留下吗</td><td>回收散落物，移往下一排建筑</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">2.2 一段可复现的开局</h3>
+<p class="planning-copy">从 600 颗出发，找临街建筑的底层柱。只打出一片明显覆盖区，换形贴近吸收。观察柱脚缺口，再对相邻承重处重复。若整楼仍站立，尝试改变切除位置，比较只吃外墙的结果。</p>
+<h3 class="planning-heading planning-heading-2">2.3 战斗内的小循环</h3>
+<p class="planning-copy">人形态在街口压制远程敌人。遇到手雷落点预警时，退开是稳妥选择，也能变身卷起手雷，赶在引信耗尽前投回去。完成反击后，判断是否值得靠近火力线回收受击散落的液滴。</p>
+<h3 class="planning-heading planning-heading-2">2.4 两种节奏如何衔接</h3>
+<p class="planning-copy">准备阶段可以慢慢选柱子。敌潮开始后，同一个动作会让玩家在原地多停留几秒。最终压力来自场上的威胁和时间，采集动作本身不需要另加一套战斗规则。</p>
+</section>
+<section class="planning-section" id="planning-combat" data-planning-section="03 操作与战斗"><div class="planning-section-head"><span>03 操作与战斗</span></div><h2 class="planning-heading planning-heading-1">三、操作与实时战斗</h2>
+<p class="planning-lead">左键能做什么，由形态和投掷视角共同决定。</p>
+<h3 class="planning-heading planning-heading-2">3.1 输入映射</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>动作</strong></th><th><strong>电脑键鼠</strong></th><th><strong>横屏触控</strong></th></tr><tr><td>移动与冲刺</td><td>WASD、左 Shift</td><td>浮动摇杆，推到外圈冲刺</td></tr><tr><td>观察与跳跃</td><td>移动鼠标、空格</td><td>拖动右侧空白区、点跳跃</td></tr><tr><td>切换形态</td><td>Tab</td><td>变史莱姆／恢复人形</td></tr><tr><td>人形攻击</td><td>左键射击，右键瞄准</td><td>开火可拖瞄，副键瞄准</td></tr><tr><td>武器选择</td><td>主键盘 1、2、3</td><td>点按已解锁的武器槽</td></tr><tr><td>吸收和裹挟</td><td>左键吸收，按住右键裹挟</td><td>按住吸收或裹挟</td></tr><tr><td>主动投掷</td><td>E 切视角，滚轮选物，左键投出</td><td>投掷视角、上一件／下一件、投出</td></tr><tr><td>系统操作</td><td>F 进化，Esc 暂停，~ 提示</td><td>进化、暂停、提示开关</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">3.2 避免误投</h3>
+<p class="planning-copy">早期将瞄准投掷绑在左键，裹挟后很难继续吸收。加入独立视角开关后，体内有物体也能先吸收。投空后保留视角，避免连续点击突然变成远吸。解除裹挟会退出投掷状态。</p>
+<h3 class="planning-heading planning-heading-2">3.3 受击与回收</h3>
+<p class="planning-copy">子弹造成局部飞溅，近距离爆炸会迫使人形态转回史莱姆并向外摊开。散落露珠合计可回收实际损失的 30%。若实际损失 1,000 颗，全部捡回可恢复 300 颗，剩余损失仍需从城镇补足。</p>
+</section>
+<section class="planning-section" id="planning-resources" data-planning-section="04 颗粒与进化"><div class="planning-section-head"><span>04 颗粒与进化</span></div><h2 class="planning-heading planning-heading-1">四、颗粒经济与进化</h2>
+<p class="planning-lead">同一笔颗粒决定现在能挨几枪，也决定下一分钟能做什么。</p>
+<h3 class="planning-heading planning-heading-2">4.1 容量与支付</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table is-wide"><tbody><tr><th><strong>当前形态</strong></th><th><strong>标准／溢出上限</strong></th><th><strong>满值宽度</strong></th><th><strong>进化门槛</strong></th><th><strong>扣除</strong></th><th><strong>最低余量</strong></th></tr><tr><td>初生体</td><td>1,000／1,200</td><td>1.5 米</td><td>1,000</td><td>700</td><td>300</td></tr><tr><td>聚合体</td><td>2,400／2,880</td><td>2.0 米</td><td>2,640</td><td>1,920</td><td>720</td></tr><tr><td>巨噬体</td><td>4,100／4,920</td><td>2.4 米</td><td>4,715</td><td>3,690</td><td>1,025</td></tr><tr><td>完全体</td><td>8,000／9,600</td><td>3.0 米</td><td>已满阶</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p class="planning-copy">界面以当前阶段标准容量为 100%，最多收集到 120%。进化费分别取原阶段标准容量的 70%、80%、90%。表中余量按刚达到门槛立即进化计算。</p>
+<h3 class="planning-heading planning-heading-2">4.2 为什么满了也可以等一等</h3>
+<p class="planning-copy">巨噬体持有 4,715 颗时已能裹挟汽车。此时进化，存量降到 1,025 颗，约占新容量的 12.8%。虽然阶段更高，要重新攒到 4,100 颗才能再卷车。如果敌潮即将到来，保留汽车反击可能更有价值。</p>
+<h3 class="planning-heading planning-heading-2">4.3 来源与保底</h3>
+<p class="planning-copy">每个有效建筑单元基础收益为 0.03 颗，小数累计。吸收转化率每级增加 0.002，1 万单元在零级与四级分别给 300 和 380 颗。界面显示值放大十倍，结算用原系数。开火需保留 100 颗，普通技能支付另按当前标准容量的 10% 检查。</p>
+<h3 class="planning-heading planning-heading-2">4.4 防止卡死</h3>
+<p class="planning-copy">当颗粒接近开火底线，玩家仍能寻找之前留下的侵染面。应急恢复给资源耗尽时的玩家一次重新开始侵染的机会，避免因为没有弹药而永久失去采集手段。</p>
+<p class="planning-lead">同样的 200 颗，买步枪二级，还是先让每栋房子更值钱？</p>
+<h3 class="planning-heading planning-heading-2">4.5 常规能力</h3>
+<p class="planning-copy">五项能力从零级开始，最高等级受进化阶段限制。每次购买只提升一级。表中为本次支付额，跨阶段补点仍按目标等级原价计算。</p>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table is-wide"><tbody><tr><th><strong>能力</strong></th><th><strong>一级</strong></th><th><strong>二级</strong></th><th><strong>三级</strong></th><th><strong>四级</strong></th><th><strong>改变的选择</strong></th></tr><tr><td>远距吸收</td><td>150</td><td>360</td><td>615</td><td>1,200</td><td>远处取材</td></tr><tr><td>吸收转化率</td><td>200</td><td>480</td><td>820</td><td>1,600</td><td>单位收益</td></tr><tr><td>裹挟强化</td><td>50</td><td>120</td><td>205</td><td>400</td><td>扩大携带</td></tr><tr><td>体内消化</td><td>100</td><td>240</td><td>410</td><td>800</td><td>边走边吃</td></tr><tr><td>液体机动</td><td>100</td><td>240</td><td>410</td><td>800</td><td>移动跳跃</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">4.6 两笔开局投资</h3>
+<p class="planning-copy">优先远吸，初始 8 米变为 10 米，后续依次为 16、20、25 米，能减少跑回危险街口的次数。优先转化率，一级每单元多收 0.002 颗。只按建筑采集计算，收回 200 颗投入要再吃掉 10 万单元。剩余采集时间越短，越需要考虑这笔投资还能否回本。</p>
+<h3 class="planning-heading planning-heading-2">4.7 武器升级</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>武器</strong></th><th><strong>获得方式</strong></th><th><strong>二级与三级费用</strong></th></tr><tr><td>步枪</td><td>开局自带</td><td>200 ／ 480</td></tr><tr><td>炮筒</td><td>聚合体起，600 颗</td><td>1,025 ／ 2,000</td></tr><tr><td>喷射器</td><td>巨噬体起，1,025 颗</td><td>2,400 ／ 2,400</td></tr></tbody></table></div>
+<p class="planning-copy">武器用整级升级，统一调整射速、消耗、覆盖范围与对敌侵染值。场景侵染强度与对敌侵染值单独配置，以免扩大建筑覆盖时同步压低战斗难度。</p>
+</section>
+<section class="planning-section" id="planning-cards" data-planning-section="05 侵染与破坏"><div class="planning-section-head"><span>05 侵染与破坏</span></div><h2 class="planning-heading planning-heading-1">五、武器侵染与结构破坏</h2>
+<p class="planning-lead">射击决定哪一块可以被吃掉，吸收决定哪一块真的消失。</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/promo-01.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/promo-01.png" alt="图 03  底层柱面命中后的局部堆积。覆盖区域给下一步吸收提供明确目标。" loading="lazy" decoding="async"></a><figcaption>图 03  底层柱面命中后的局部堆积。覆盖区域给下一步吸收提供明确目标。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">5.1 武器分工与解锁</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>武器</strong></th><th><strong>进化一／二／三／四的等级上限</strong></th><th><strong>适合的任务</strong></th></tr><tr><td>步枪</td><td>2 ／ 3 ／ 3 ／ 3</td><td>开局自带一级，精确切柱、补射</td></tr><tr><td>炮筒</td><td>锁 ／ 1 ／ 2 ／ 3</td><td>覆盖大片墙面，处理密集目标</td></tr><tr><td>喷射器</td><td>锁 ／ 锁 ／ 1 ／ 3</td><td>移动中持续覆盖近处立面</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">5.2 失稳过程</h3>
+<p class="planning-copy">武器为场景提供侵染，不直接扣建筑生命。吸收移除局部单元后，结构重新检查连接和剩余承重。支撑不足时，部分构件先脱落，较大楼块随之下坠。落体还可能压断支撑并造成二次破坏。</p>
+<h3 class="planning-heading planning-heading-2">5.3 设计取舍</h3>
+<p class="planning-copy">第一枪就塌会让选点失去意义，切掉多根柱仍纹丝不动又会削弱反馈。调试时分别看初始失稳和失稳后的传播，先让第一处断裂有据可循，再放大后续撞击的影响。</p>
+</section>
+<section class="planning-section" id="planning-crafting" data-planning-section="06 裹挟与投掷"><div class="planning-section-head"><span>06 裹挟与投掷</span></div><h2 class="planning-heading planning-heading-1">六、裹挟、消化与投掷</h2>
+<p class="planning-lead">一辆车能当投射物，一枚手雷却不会等玩家瞄准。</p>
+<h3 class="planning-heading planning-heading-2">6.1 进入裹挟</h3>
+<p class="planning-copy">按住裹挟，在身体范围内接触吸收已侵染材料，同时卷入符合体积与槽位限制的物体。连着地基的构件要先脱离。普通汽车要求至少巨噬体且持有 4,100 颗，完全体沿用同一个绝对门槛。</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/promo-06.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/promo-06.png" alt="图 04  桥边裹挟实机。旋转方向提示自然释放时物体的去向。" loading="lazy" decoding="async"></a><figcaption>图 04  桥边裹挟实机。旋转方向提示自然释放时物体的去向。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">6.2 三种处理方式</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>决定</strong></th><th><strong>触发条件</strong></th><th><strong>后果</strong></th></tr><tr><td>松手甩出</td><td>解除裹挟</td><td>沿旋转切线离开，无主动投掷的强制破碎</td></tr><tr><td>主动投出</td><td>进入投掷视角，选择一件发射</td><td>普通物件撞击后碎裂，攻击附近敌人</td></tr><tr><td>体内消化</td><td>解锁消化并持续携带可消化物</td><td>逐步侵染并回收，占用携带时间与槽位</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">6.3 有时限的例外</h3>
+<p class="planning-copy">手雷在体内继续倒计时。自爆敌人被甩出后仍会引爆并波及同伴。优先处理剩余时间短的危险物，玩家也可手动切换。普通行人与敌人使用不同规则，行人不能被侵染。</p>
+</section>
+<section class="planning-section" id="planning-progression" data-planning-section="07 压力与单局"><div class="planning-section-head"><span>07 压力与单局</span></div><h2 class="planning-heading planning-heading-1">七、敌方压力与单局结构</h2>
+<p class="planning-lead">从一条射线、一片落点到一个正在冲过来的倒计时。</p>
+<h3 class="planning-heading planning-heading-2">7.1 三类威胁</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>敌人</strong></th><th><strong>玩家收到的信号</strong></th><th><strong>可选反击</strong></th></tr><tr><td>千早爱音</td><td>持枪接近，进入射程后连射</td><td>利用建筑遮挡，抓射击间隙侵染</td></tr><tr><td>大肥鱼</td><td>手雷预警线与落点出现</td><td>换位避开，或裹挟后投回</td></tr><tr><td>臭企鹅</td><td>远处投石，近处咆哮、变红、冲刺</td><td>拉开距离，或甩向敌群</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">7.2 波次预算</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table is-wide"><tbody><tr><th><strong>波次</strong></th><th><strong>枪手</strong></th><th><strong>投弹手</strong></th><th><strong>自爆兵</strong></th><th><strong>合计</strong></th><th><strong>时长</strong></th><th><strong>常规在场上限</strong></th></tr><tr><td>01</td><td>8</td><td>0</td><td>0</td><td>8</td><td>120 秒</td><td>6</td></tr><tr><td>02</td><td>15</td><td>5</td><td>0</td><td>20</td><td>150 秒</td><td>9</td></tr><tr><td>03</td><td>20</td><td>7</td><td>3</td><td>30</td><td>180 秒</td><td>12</td></tr><tr><td>04</td><td>25</td><td>9</td><td>7</td><td>41</td><td>180 秒</td><td>15</td></tr><tr><td>05</td><td>30</td><td>12</td><td>10</td><td>52</td><td>240 秒</td><td>18</td></tr></tbody></table></div>
+<p class="planning-copy">第五波后总量固定为 52，按后续配置分配兵种。最后 60 秒允许突破常规在场限制，目标在剩余 40 秒前完成投放。找不到合法路面时会重试。新的风险是末段同时在场人数可能突然上升。</p>
+<h3 class="planning-heading planning-heading-2">7.3 结算与防逃避</h3>
+<p class="planning-copy">最后 45 秒标记威胁。投放完且剩余威胁不超过 3 个时也提前标记。全部投完且威胁清零可提前获胜。时间耗尽时剩余威胁达到 3 个记一次失守，累计两次结束本局。深水停留达到 6 秒暂停战斗计时，防止靠潜水耗完时间。</p>
+</section>
+<section class="planning-section" id="planning-ui" data-planning-section="08 UI 与信息"><div class="planning-section-head"><span>08 UI 与信息</span></div><h2 class="planning-heading planning-heading-1">八、界面与战斗信息</h2>
+<p class="planning-lead">玩家需要随时知道还能花多少、下一波何时到、眼前的动作会发生什么。</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/promo-00.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/promo-00.png" alt="图 05  实景主菜单。人物留在出生位置，街道保持运转，开始游戏时镜头平滑回到越肩视角。" loading="lazy" decoding="async"></a><figcaption>图 05  实景主菜单。人物留在出生位置，街道保持运转，开始游戏时镜头平滑回到越肩视角。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">8.1 信息层级</h3>
+<p class="planning-copy">左上角保留形态、颗粒绝对值、比例和武器。青色表示正常储量，蓝色表示超额部分。右上角显示倒计时、在场威胁与待生成数量之和，以及累计失守。底部只放当前形态可用的操作和一句行动建议。</p>
+<h3 class="planning-heading planning-heading-2">8.2 让材质承担提示</h3>
+<p class="planning-copy">敌人身上的覆盖范围随侵染增加。完全侵染后使用半透明的液体外观并停止常规行动，此时可吸收或补射。取消头顶血条，把视觉注意力留给敌人的攻击前摇和手雷落点。</p>
+<h3 class="planning-heading planning-heading-2">8.3 触屏布局</h3>
+<p class="planning-copy">摇杆默认靠左下，主键按住后拖动仍可转向。编辑时单指移动，第二指捏合缩放至 0.6～1.6 倍。按钮与触发区一起变动，顶部预留平台浮窗空间。缩放与移动需在真实设备上复验。</p>
+</section>
+<section class="planning-section" id="planning-demo" data-planning-section="09 Demo 验证"><div class="planning-section-head"><span>09 Demo 验证</span></div><h2 class="planning-heading planning-heading-1">九、Demo 范围与验证</h2>
+<p class="planning-lead">原型已经能走完一局。下一步要判断玩家为什么愿意再开一局。</p>
+<h3 class="planning-heading planning-heading-2">9.1 交付边界</h3>
+<p class="planning-copy">Windows 独立版与 Builda 横屏 WebGL 草稿共用海滨镇场景。当前验证对象是采集、进化和敌潮之间的衔接。草稿采用本地存档回退，正式云档链路尚待发布验证。</p>
+<h3 class="planning-heading planning-heading-2">9.2 可重复的验收场景</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>场景</strong></th><th><strong>执行步骤</strong></th><th><strong>通过标准</strong></th></tr><tr><td>建筑因果</td><td>同一栋楼分别只射击、再吸收</td><td>只有后者切出缺口，能追溯失稳起点</td></tr><tr><td>汽车门槛</td><td>巨噬体持有 4,099 和 4,100 颗各试一次</td><td>同一可卷车辆在门槛处切换资格</td></tr><tr><td>模式冲突</td><td>卷入物体，吸收，切投掷并投空</td><td>吸收不误投，投空仍在投掷视角</td></tr><tr><td>失守边界</td><td>停止投放后，分别留 2 或 3 个威胁至结束</td><td>前者不失守，后者累计一次</td></tr><tr><td>触屏编辑</td><td>移动摇杆，双指缩放，保存再进入</td><td>位置与大小保留，触发区跟随</td></tr><tr><td>性能峰值</td><td>第五波补兵时引发沿街坍塌</td><td>记录长帧、峰值内存和可操作性</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">9.3 还没有答案的问题</h3>
+<p class="planning-copy">强力武器让获取速度变快后，吞噬是否还需要选点？记录三局无作弊游玩的首次进化时间、首次卷车时间与第五波前剩余升级项。若多数玩家早早点满，先对照同一路线的建筑净收益，避免同时改动容量与价格。</p>
+</section>
+<section class="planning-section" id="planning-appendix" data-planning-section="附录与迭代"><div class="planning-section-head"><span>附录与迭代</span></div><h2 class="planning-heading planning-heading-1">附录、迭代记录与后续方向</h2>
+<p class="planning-lead">把值得留下的设计分歧写下来，方便下一轮做取舍。</p>
+<h3 class="planning-heading planning-heading-2">A.1 试玩怎样改变规则</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>试玩现象</strong></th><th><strong>调整</strong></th><th><strong>仍需观察</strong></th></tr><tr><td>裹挟后想吃墙，左键却用于投掷</td><td>E 独立切换视角，主键随状态变化</td><td>手机两指能否顺畅切换</td></tr><tr><td>躲到水底也能熬过敌潮</td><td>深水暂停计时，残敌过多记失守</td><td>新玩家是否理解停表原因</td></tr><tr><td>受伤掉落物像硬球，落地像三叉星</td><td>改为低矮露珠，散落收益按损失结算</td><td>反光路面上能否迅速识别</td></tr><tr><td>最后一批敌人刚出现就要结算</td><td>限制后期总量，提前补兵</td><td>补兵高峰是否造成卡顿</td></tr></tbody></table></div>
+<h3 class="planning-heading planning-heading-2">A.2 已知风险</h3>
+<p class="planning-copy">携带大件时恢复人形可能被向上弹飞。当前在高度达到 200 米时返还地面并清零速度，仍需排查释放物与角色碰撞重叠。普通城区的破坏反馈优先，山坡住宅与大规模连锁坍塌尚需更多测试。</p>
+<h3 class="planning-heading planning-heading-2">A.3 设计储备</h3>
+<p class="planning-copy">分身、原地高速旋转和成就系统尚未纳入原型。分身若能代替玩家采集，可能削弱亲自选择支撑点的价值。建议先测试一个只能短暂吸引火力的分身，观察是否创造抢回露珠的机会，再决定是否扩大功能。</p>
+</section>
+<section class="planning-section" id="planning-version" data-planning-section="版本记录"><div class="planning-section-head"><span>版本记录</span></div><h2 class="planning-heading planning-heading-1">版本记录</h2>
+<p class="planning-lead">《溶解夏日》游戏策划案 · V1.0</p>
+<figure class="planning-figure"><a class="planning-image-link" href="../assets/images/melting-summer/editor-01.png" target="_blank" rel="noopener" aria-label="打开策划案原图"><img src="../assets/images/melting-summer/editor-01.png" alt="图 06  Unity 编辑器中的海滨镇。场景生成、角色与战斗配置在同一项目中迭代。" loading="lazy" decoding="async"></a><figcaption>图 06  Unity 编辑器中的海滨镇。场景生成、角色与战斗配置在同一项目中迭代。</figcaption></figure>
+<h3 class="planning-heading planning-heading-2">制作分工</h3>
+<p class="planning-copy">黄小龙负责玩法构思、规则取舍、素材与动作选择、参数配置、实机试玩和反馈验收。开发期间使用 Codex、DeepSeek 等 AI 工具协助程序实现、场景生成、平台接入和文档整理。</p>
+<h3 class="planning-heading planning-heading-2">版本沿革</h3>
+<div class="planning-table-wrap" tabindex="0" aria-label="策划案数据表，可横向滚动"><table class="planning-table"><tbody><tr><th><strong>阶段</strong></th><th><strong>记录</strong></th></tr><tr><td>原型搭建</td><td>验证双形态、液体运动、侵染吸收与结构失稳</td></tr><tr><td>玩法整合</td><td>加入进化、武器等级、裹挟投掷、敌潮及实景主菜单</td></tr><tr><td>双端适配</td><td>加入触屏布局、性能设置、平台音频和存档回退</td></tr><tr><td>本稿基线</td><td>2026.12.27 · 修正摇杆区域，增加双指缩放与平台安全区拦截</td></tr></tbody></table></div>
+</section>
+<!-- PLANNING_CONTENT_END -->
+            </div>
+          </section>
+
+          <section class="case-block reflection" id="reflection" data-case-section>
+            <div class="case-block-heading">
+              <div>
+                <span class="case-block-index">Project Reflection</span>
+                <h2>从拆掉一栋楼，到决定留住一辆车</h2>
+              </div>
+            </div>
+            <div class="reflection-card">
+<p>最初试玩时，准备时间还没过半，升级项就快点满了。回到一栋楼能提供多少颗粒这个问题，才发现需要先调整采集收益，再观察玩家愿不愿意冒险进化。</p>
+<ul class="case-list">
+<li><strong>设计</strong><span>把生命、开火与进化放在同一笔颗粒预算里，让升级时机也影响战斗。</span></li>
+<li><strong>验证</strong><span>发现潜水可以拖完敌潮后，加入深水停表和残敌失守规则，给玩家主动清场的理由。</span></li>
+<li><strong>迭代</strong><span>将投掷视角从吸收键分离，让卷起汽车的玩家仍能继续吸收墙体。</span></li>
+</ul></div>
+          </section>
+
+          <a class="case-next" href="cat-dog.html">
+            <div>
+              <small>NEXT PROJECT</small>
+              <strong>猫狗碰撞</strong>
+            </div>
+            <span class="next-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner container">
+        <span>© <span id="current-year">2026</span> 黄小龙</span>
+        <span>系统策划 / 关卡策划 · Unity / C#</span>
+      </div>
+    </footer>
+
+    <script src="../assets/site.js?v=case-video-muted-20261109-01"></script>
+  </body>
+</html>
