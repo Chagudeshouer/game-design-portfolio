@@ -424,7 +424,8 @@ const projectCatalog = {
         alt: "溶解夏日巨型史莱姆在断桥边裹挟敌人并引发连锁破坏",
       },
     ],
-    caseUrl: "work/melting-summer.html?v=summer-02",
+    caseUrl: "",
+    hidePlanning: true,
     demoUrl: projectDemoUrl,
     designUrl: "",
   },
@@ -758,7 +759,7 @@ function renderProjectDownloads(project) {
 
   projectDownloadActions.innerHTML = `
     ${downloadItem("下载游戏 Demo", project.demoUrl, `${project.title}-Demo.zip`)}
-    ${caseItem(project.caseUrl || project.designUrl, "下载策划案")}
+    ${project.hidePlanning ? "" : caseItem(project.caseUrl || project.designUrl, "下载策划案")}
   `;
 }
 
