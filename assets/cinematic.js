@@ -425,7 +425,6 @@ const projectCatalog = {
       },
     ],
     caseUrl: "",
-    hidePlanning: true,
     demoUrl: projectDemoUrl,
     designUrl: "",
   },
@@ -759,7 +758,7 @@ function renderProjectDownloads(project) {
 
   projectDownloadActions.innerHTML = `
     ${downloadItem("下载游戏 Demo", project.demoUrl, `${project.title}-Demo.zip`)}
-    ${project.hidePlanning ? "" : caseItem(project.caseUrl || project.designUrl, "下载策划案")}
+    ${caseItem(project.caseUrl || project.designUrl, "下载策划案")}
   `;
 }
 
